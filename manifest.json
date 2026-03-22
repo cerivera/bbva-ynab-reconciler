@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "BBVA–YNAB Reconciler",
+  "version": "1.0.0",
+  "description": "Reconcile BBVA Spain credit card transactions against YNAB",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.bbva.es/*",
+    "*://app.ynab.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.bbva.es/*"],
+      "js": ["content-scripts/bbva-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://app.ynab.com/*"],
+      "js": ["content-scripts/ynab-scraper.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

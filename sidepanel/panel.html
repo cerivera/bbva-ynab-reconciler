@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBVA–YNAB Reconciler</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>BBVA–YNAB Reconciler</h1>
+  </header>
+
+  <section id="capture-section">
+    <div class="capture-card" id="bbva-card">
+      <div class="capture-header">
+        <span class="source-label">BBVA</span>
+        <span class="capture-status" id="bbva-status">No data</span>
+      </div>
+      <button id="bbva-capture-btn" class="btn btn-primary">Capture Transactions</button>
+    </div>
+
+    <div class="capture-card" id="ynab-card">
+      <div class="capture-header">
+        <span class="source-label">YNAB</span>
+        <span class="capture-status" id="ynab-status">No data</span>
+      </div>
+      <button id="ynab-capture-btn" class="btn btn-primary">Capture Transactions</button>
+    </div>
+
+    <button id="reconcile-btn" class="btn btn-reconcile" disabled>Reconcile</button>
+    <button id="clear-btn" class="btn btn-clear">Clear All Data</button>
+  </section>
+
+  <section id="report-section" class="hidden">
+    <!-- Summary -->
+    <div class="report-summary" id="summary"></div>
+
+    <!-- Ready to Clear -->
+    <details class="report-group report-group--green" open>
+      <summary>
+        <span class="group-title">Ready to Clear in YNAB</span>
+        <span class="group-count" id="clearable-count">0</span>
+      </summary>
+      <div class="group-body" id="clearable-body"></div>
+    </details>
+
+    <!-- Missing from YNAB -->
+    <details class="report-group report-group--red" open>
+      <summary>
+        <span class="group-title">Missing from YNAB</span>
+        <span class="group-count" id="missing-count">0</span>
+      </summary>
+      <div class="group-body" id="missing-body"></div>
+    </details>
+
+    <!-- Amount Mismatches -->
+    <details class="report-group report-group--yellow">
+      <summary>
+        <span class="group-title">Amount Mismatches</span>
+        <span class="group-count" id="mismatch-count">0</span>
+      </summary>
+      <div class="group-body" id="mismatch-body"></div>
+    </details>
+
+    <!-- Phantom YNAB -->
+    <details class="report-group report-group--orange">
+      <summary>
+        <span class="group-title">Phantom YNAB Entries</span>
+        <span class="group-count" id="phantom-count">0</span>
+      </summary>
+      <div class="group-body" id="phantom-body"></div>
+    </details>
+
+    <!-- Matched -->
+    <details class="report-group report-group--green">
+      <summary>
+        <span class="group-title">Matched</span>
+        <span class="group-count" id="matched-count">0</span>
+      </summary>
+      <div class="group-body" id="matched-body"></div>
+    </details>
+  </section>
+
+  <script src="../lib/parser.js"></script>
+  <script src="../lib/matcher.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
